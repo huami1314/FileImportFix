@@ -1,0 +1,9 @@
+Package: com.huami.fileimportfix
+Name: FileImportFix
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: 修复自签名 App 选择器选不了文件、分享文件导入没反应
+Maintainer: huami
+Author: huami
+Section: Tweaks
+Depends: mobilesubstrate
