@@ -4,7 +4,7 @@
 
 ## 原理
 
-自签名环境下，SwiftUI 的 `fileImporter` 选文件怎么点都没反应，换成 UIKit 的 `UIDocumentPickerViewController` 并开 `asCopy` 就好了。
+自签名环境下，SwiftUI 的 `fileImporter` 选文件怎么点都没反应，换成 UIKit 的 `UIDocumentPickerViewController`，`asCopy` 设为 `true` 就好了。
 
 分享文件导入没反应也是自签名的问题，App 自己能改的有两种：关掉 `LSSupportsOpeningDocumentsInPlace`，或者 runtime 取 App Group 做 Share Extension。
 
