@@ -1,4 +1,3 @@
 .theos/
-packages/
 *.dylib
 .DS_Store

@@ -15,11 +15,9 @@
 
 `LSSupportsOpeningDocumentsInPlace` 是装包时由系统登记的，插件改不了。如果某个 App 因为这个键压根收不到分享，只能在签名时改它的 Info.plist。
 
-## 安装
+## 使用
 
-越狱（rootless）：装 Release 里的 deb。只对第三方 App 生效，`com.apple.*` 会跳过。
-
-免越狱：用签名工具把 `FileImportFix.dylib` 注入目标 App。dylib 不依赖 Substrate。
+用签名工具把 `FileImportFix.dylib` 注入目标 App。dylib 不依赖 Substrate。
 
 排查时在 Console 里过滤 `[FileImportFix]`，每次拷贝都有一条日志。
 
@@ -28,10 +26,10 @@
 需要 [Theos](https://theos.dev)。
 
 ```sh
-make package FINALPACKAGE=1
+make FINALPACKAGE=1
 ```
 
-deb 在 `packages/`，dylib 在 `.theos/obj/FileImportFix.dylib`。
+产物在 `.theos/obj/FileImportFix.dylib`。
 
 ## 协议
 

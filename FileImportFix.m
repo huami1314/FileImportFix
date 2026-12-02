@@ -85,11 +85,6 @@ static void FIFHook(Class cls, SEL sel, IMP imp, IMP *orig) {
 }
 
 __attribute__((constructor)) static void FileImportFixInit(void) {
-    // 全局装时只管第三方 App 进程
-    NSString *bundleID = NSBundle.mainBundle.bundleIdentifier;
-    if (!bundleID || [bundleID hasPrefix:@"com.apple."]) return;
-    if (![NSBundle.mainBundle.bundlePath hasSuffix:@".app"]) return;
-
     gOrigOpenURL = [NSMutableDictionary new];
     FIFHook(UIOpenURLContext.class, @selector(URL), (IMP)hook_contextURL, (IMP *)&orig_contextURL);
     FIFHook(UIApplication.class, @selector(setDelegate:), (IMP)hook_setDelegate, (IMP *)&orig_setDelegate);
