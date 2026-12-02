@@ -4,16 +4,16 @@
 
 ## 原理
 
-自签名之后，SwiftUI 的 `fileImporter` 给的是指向原文件的安全作用域 URL，App 拿不到授权，选了等于没选。换成 UIKit 的 `UIDocumentPickerViewController` 并且 `asCopy: true`，系统先把文件拷进 App 自己的沙盒再交出来，就不依赖授权了。
+自签名环境下，SwiftUI 的 `fileImporter` 选文件怎么点都没反应，换成 UIKit 的 `UIDocumentPickerViewController` 并开 `asCopy` 就好了。
 
-分享进来的文件同理：App 开了 `LSSupportsOpeningDocumentsInPlace`，系统直接给别的 App 容器里的原路径，自签名下读不到。开发者自己能做的是关掉这个键，或者在 runtime 取 App Group 做 Share Extension。
+分享文件导入没反应也是自签名的问题，App 自己能改的有两种：关掉 `LSSupportsOpeningDocumentsInPlace`，或者 runtime 取 App Group 做 Share Extension。
 
-这个插件在 runtime 做了等价的事：
+插件做的事：
 
-- `UIDocumentPickerViewController` 的 `initForOpeningContentTypes:asCopy:` 一律改成 `asCopy: YES`，`initWithDocumentTypes:inMode:` 的 Open 模式改成 Import。`fileImporter` 底层用的也是它，所以没改代码的 App 同样生效。
-- 分享进来的文件 URL 如果不在本 App 沙盒里，先拿授权拷到 `tmp/FileImportFix/` 下，再把副本交给 App。场景式 App（包括 SwiftUI 的 `onOpenURL`）走 `UIOpenURLContext.URL`，老式 App 走 `application:openURL:options:`，两条都处理了。
+- 所有 `UIDocumentPickerViewController` 强制 `asCopy: YES`，老接口的 Open 模式改成 Import。`fileImporter` 底层也是它，所以 App 不用改代码。
+- 分享进来的文件不在 App 沙盒里时，先拷到 `tmp/FileImportFix/`，再把副本给 App。`onOpenURL` 和 `application:openURL:options:` 都管。
 
-`LSSupportsOpeningDocumentsInPlace` 是装包时由系统登记的，插件改不了。如果某个 App 因为这个键压根收不到分享，只能在签名时改它的 Info.plist。
+`LSSupportsOpeningDocumentsInPlace` 是装包时登记的，插件改不了，碰到收不到分享的 App 还是得签名时改 Info.plist。
 
 ## 使用
 
