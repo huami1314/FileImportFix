@@ -25,6 +25,6 @@ make FINALPACKAGE=1
 
 产物在 `.theos/obj/FileImportFix.dylib`。
 
-## 协议
+## 许可
 
-MIT
+[MIT](LICENSE)
