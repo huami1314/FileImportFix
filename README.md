@@ -15,12 +15,6 @@
 
 `LSSupportsOpeningDocumentsInPlace` 在安装时由系统登记，插件无法修改。遇到收不到分享的 App，需要在签名时修改其 Info.plist。
 
-## 使用
-
-用签名工具把 `FileImportFix.dylib` 注入目标 App。dylib 不依赖 Substrate。
-
-排查时在 Console 里过滤 `[FileImportFix]`，每次拷贝都有一条日志。
-
 ## 编译
 
 需要 [Theos](https://theos.dev)。
