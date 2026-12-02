@@ -4,16 +4,16 @@
 
 ## 原理
 
-自签名环境下，SwiftUI 的 `fileImporter` 选文件怎么点都没反应，换成 UIKit 的 `UIDocumentPickerViewController`，`asCopy` 设为 `true` 就好了。
+自签名安装的 App 中，SwiftUI 的 `fileImporter` 点击文件没有反应。改用 UIKit 的 `UIDocumentPickerViewController(forOpeningContentTypes:asCopy:)`，`asCopy` 传 `true`，即可正常选择。
 
-分享文件导入没反应也是自签名的问题，App 自己能改的有两种：关掉 `LSSupportsOpeningDocumentsInPlace`，或者 runtime 取 App Group 做 Share Extension。
+分享导入同样会失效。App 侧有两种解决方式：关闭 `LSSupportsOpeningDocumentsInPlace`，或在运行时获取 App Group 实现 Share Extension。
 
-插件做的事：
+插件的处理：
 
-- 所有 `UIDocumentPickerViewController` 强制 `asCopy: YES`，老接口的 Open 模式改成 Import。`fileImporter` 底层也是它，所以 App 不用改代码。
-- 分享进来的文件不在 App 沙盒里时，先拷到 `tmp/FileImportFix/`，再把副本给 App。`onOpenURL` 和 `application:openURL:options:` 都管。
+- hook `UIDocumentPickerViewController` 的初始化方法，`asCopy` 统一改为 `true`（旧接口的 Open 模式改为 Import）。`fileImporter` 底层同样调用它，因此 App 无需修改代码。
+- 外部传入的文件不在 App 沙盒内时，先复制到 `tmp/FileImportFix/`，再将副本交给 App，`onOpenURL` 和 `application:openURL:options:` 均已覆盖。
 
-`LSSupportsOpeningDocumentsInPlace` 是装包时登记的，插件改不了，碰到收不到分享的 App 还是得签名时改 Info.plist。
+`LSSupportsOpeningDocumentsInPlace` 在安装时由系统登记，插件无法修改。遇到收不到分享的 App，需要在签名时修改其 Info.plist。
 
 ## 使用
 
